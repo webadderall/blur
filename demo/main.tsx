@@ -14,6 +14,9 @@ const image = {
 
 function Demo() {
   const [radius, setRadius] = useState(0);
+  const filter = `blur(${radius}px)`;
+  const overdraw = radius * 3;
+  const enlargedSize = `calc(100% + ${2 * overdraw}px)`;
 
   return (
     <main>
@@ -24,10 +27,19 @@ function Demo() {
         </header>
         <div className="frames">
           <figure>
-            <div className="frame standard">
-              <img {...image} style={{ filter: `blur(${radius}px)` }} />
+            <div className="frame css-blur">
+              <img {...image} style={{ filter }} />
             </div>
             <figcaption>CSS blur</figcaption>
+          </figure>
+          <figure>
+            <div className="frame css-blur zoomed">
+              <img
+                {...image}
+                style={{ filter, inset: -overdraw, width: enlargedSize, height: enlargedSize }}
+              />
+            </div>
+            <figcaption>Zoom workaround</figcaption>
           </figure>
           <figure>
             <Blur {...image} className="frame" radius={radius} />

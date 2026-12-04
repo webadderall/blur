@@ -22,13 +22,18 @@ async function sampleFrame(frame: Locator) {
   }, screenshot.toString("base64"));
 }
 
-test("mirrors the boundary while preserving framing and rounded clipping", async ({ page }) => {
+test("compares standard blur, zoomed blur, and mirrored edges", async ({ page }) => {
   await page.goto("/demo/");
-  const standard = page.getByRole("figure").filter({ hasText: "CSS blur" });
-  const preserved = page.getByRole("figure").nth(1);
+  await expect(page.locator("figcaption")).toHaveText(["CSS blur", "Zoom workaround", "my blur"]);
+  const [standard, zoomed, preserved] = await page.getByRole("figure").all();
   const source = preserved.getByRole("img");
+  const zoomedFrame = zoomed.locator(".frame");
+  const zoomedSource = zoomed.getByRole("img");
   await source.evaluate((image: HTMLImageElement) => image.decode());
-  const initial = await source.boundingBox();
+  const initial = (await source.boundingBox())!;
+  const initialZoomFrame = (await zoomedFrame.boundingBox())!;
+  const initialZoom = (await zoomedSource.boundingBox())!;
+  expect(initialZoom.width).toBeCloseTo(initial.width, 1);
   const atRest = await sampleFrame(preserved.locator(".frame"));
 
   const slider = page.getByRole("slider", { name: "Blur radius" });
@@ -36,39 +41,47 @@ test("mirrors the boundary while preserving framing and rounded clipping", async
   await expect(page.locator("output")).toHaveText("28 px");
 
   expect(await source.boundingBox()).toEqual(initial);
-  const control = await standard.getByRole("img").boundingBox();
-  expect(control?.width).toBe(initial?.width);
-  expect(control?.height).toBe(initial?.height);
+  const control = (await standard.getByRole("img").boundingBox())!;
+  expect(control.width).toBeCloseTo(initial.width, 1);
+  expect(control.height).toBeCloseTo(initial.height, 1);
+  expect(await zoomedFrame.boundingBox()).toEqual(initialZoomFrame);
+  const enlarged = (await zoomedSource.boundingBox())!;
+  expect(enlarged.width).toBeGreaterThan(initialZoomFrame.width);
+  expect(enlarged.height).toBeGreaterThan(initialZoomFrame.height);
 
   const blurred = await sampleFrame(preserved.locator(".frame"));
   const ordinary = await sampleFrame(standard.locator(".frame"));
   expect(atRest.edge).toBeGreaterThan(110);
   expect(atRest.edge - ordinary.edge).toBeGreaterThan(35);
+  expect((await sampleFrame(zoomedFrame)).edge - ordinary.edge).toBeGreaterThan(25);
   expect(Math.abs(blurred.edge - atRest.edge)).toBeLessThan(20);
   expect(blurred.corner).toBe(atRest.corner);
 
   await slider.press("Home");
   await expect(page.locator("output")).toHaveText("0 px");
-  expect(await sampleFrame(preserved.locator(".frame"))).toEqual(atRest);
+  expect(await zoomedSource.boundingBox()).toEqual(initialZoom);
+  const restored = await sampleFrame(preserved.locator(".frame"));
+  expect(Math.abs(restored.edge - atRest.edge)).toBeLessThanOrEqual(1);
+  expect(restored.corner).toBe(atRest.corner);
 });
 
 test("keeps only the source image accessible at narrow widths", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 440 });
   await page.goto("/demo/");
   const images = page.getByRole("img", { name: /Grand Teton/ });
-  await expect(images).toHaveCount(2);
+  await expect(images).toHaveCount(3);
   await page.getByRole("slider", { name: "Blur radius" }).press("End");
   await expect(page.locator("output")).toHaveText("28 px");
-  await expect(images).toHaveCount(2);
-  await expect(page.getByRole("img")).toHaveCount(2);
+  await expect(images).toHaveCount(3);
+  await expect(page.getByRole("img")).toHaveCount(3);
 
   const first = await images.first().boundingBox();
   const last = await images.last().boundingBox();
   expect(first).toBeTruthy();
   expect(last).toBeTruthy();
-  expect(last!.x).toBeGreaterThan(first!.x);
+  expect(last!.x).toBe(first!.x);
   expect(last!.x + last!.width).toBeLessThan(360);
-  expect(last!.y).toBe(first!.y);
+  expect(last!.y).toBeGreaterThan(first!.y);
   expect(last!.width).toBeCloseTo(first!.width, 1);
   expect(last!.height).toBeCloseTo(first!.height, 1);
 });

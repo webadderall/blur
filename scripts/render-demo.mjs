@@ -33,7 +33,7 @@ try {
   try {
     const browser = await chromium.launch();
     try {
-      const page = await browser.newPage({ viewport: { width: 800, height: 470 } });
+      const page = await browser.newPage({ viewport: { width: 1120, height: 470 } });
       await page.goto(`http://127.0.0.1:${address.port}/demo/`);
       await page.evaluate(() => document.fonts.load('300 36px Inter'));
       const panel = page.getByRole("region", { name: "Blur comparison" });
