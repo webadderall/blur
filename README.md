@@ -20,8 +20,4 @@ import { Blur } from "better-blur";
 />;
 ```
 
-Photo by Bonney, National Park Service. [Schwabachers Landing](https://commons.wikimedia.org/wiki/File:Schwabachers_Landing_(48975430172).jpg)
-
-## License
-
 [MIT](LICENSE)
