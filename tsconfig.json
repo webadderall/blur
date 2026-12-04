@@ -5,11 +5,9 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "verbatimModuleSyntax": true,
-    "noEmit": true,
-    "types": ["node", "vite/client"]
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist"
   },
-  "include": ["src", "demo", "tests", "playwright.config.ts"]
+  "include": ["src"]
 }

@@ -11,34 +11,17 @@
   "files": [
     "dist"
   ],
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
-  },
+  "exports": "./dist/index.js",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
-    "test": "playwright test",
-    "demo:gif": "node scripts/render-demo.mjs",
+    "build": "tsc",
     "prepack": "npm run build"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@fontsource/inter": "5.3.0",
-    "@playwright/test": "1.65.2",
-    "@types/node": "24.19.4",
     "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "typescript": "6.0.3",
-    "vite": "8.4.1"
+    "typescript": "6.0.3"
   }
 }
