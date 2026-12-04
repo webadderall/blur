@@ -1,8 +1,7 @@
 # Blur
 
-CSS image blur without edge bleed or zoom.
-
-I hated the edge bleed from CSS blur and the zoom used to hide it. Blur is a React component that keeps the image’s original framing and its edges crisp.
+I hate the edge bleed from CSS blur and the zoom used to hide it. 
+Blur's a React component that avoids both of those things.
 
 ![Demo of the same mountain photo on both sides as the radius increases. Standard CSS blur develops a dark rim. Blur keeps the colors visible to the edge.](demo/comparison.gif)
 
