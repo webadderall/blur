@@ -1,11 +1,7 @@
-# Blur
-
 I hate the edge bleed from CSS blur and the zoom used to hide it.
 Blur's a React component that avoids both of those things.
 
-![Three versions of the same mountain photo. CSS blur develops a dark rim, the zoom workaround crops into the photo, and my blur keeps the original framing.](demo/comparison.gif)
-
-## Usage
+![comparison](demo/comparison.gif)
 
 ```tsx
 import { Blur } from "better-blur";
