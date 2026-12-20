@@ -3,6 +3,10 @@ Blur's a React component that avoids both of those things.
 
 ![comparison](demo/comparison.gif)
 
+```sh
+npm install github:webadderall/blur
+```
+
 ```tsx
 import { Blur } from "better-blur";
 
