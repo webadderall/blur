@@ -1,4 +1,4 @@
-I hate the edge bleed from CSS blur and the zoom used to hide it.
+I dislike the edge bleed from CSS blur and the zoom used to hide it.
 Blur's a React component that avoids both of those things.
 
 ![comparison](demo/comparison.gif)
